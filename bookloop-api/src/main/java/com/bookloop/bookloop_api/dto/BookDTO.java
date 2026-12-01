@@ -1,5 +1,6 @@
 package com.bookloop.bookloop_api.dto;
 
+import com.bookloop.bookloop_api.entitis.Book;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -34,13 +35,25 @@ public class BookDTO {
     @NotBlank(message = "Campo requerido")
     private String ISBN;
 
-    @NotBlank(message = "Escolha o genero do livro")
-    private String genero;
-
     private String capa;
 
     @NotBlank(message = "Escolha um Status")
     private StatusBook status;
 
     private Set<GeneroDTO> generos = new HashSet<>();
+
+
+    public BookDTO(Book entity) {
+        this.id = entity.getId();
+        this.dono = entity.getDono();
+        this.titulo = entity.getTitulo();
+        this.autor = entity.getAutor();
+        this.ISBN = entity.getISBN();
+        this.capa = entity.getCapa();
+        this.status = entity.getStatus();
+
+        if (entity.getGeneros() != null) {
+            entity.getGeneros().forEach(g -> this.generos.add(new GeneroDTO(g.getId(), g.getName())));
+        }
+    }
 }

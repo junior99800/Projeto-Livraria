@@ -1,5 +1,6 @@
 package com.bookloop.bookloop_api.entitis;
 
+import com.bookloop.bookloop_api.dto.StatusBook;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,7 +26,9 @@ public class Book {
     private String autor;
     private String ISBN;
     private String capa;
-    private String status;
+
+    @Enumerated(EnumType.STRING)
+    private StatusBook status;
 
     @ManyToMany
     @JoinTable(name = "tb_book_genero",
