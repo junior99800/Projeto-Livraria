@@ -1,6 +1,7 @@
 package com.bookloop.bookloop_api.dto;
 
 import com.bookloop.bookloop_api.entitis.Role;
+import com.bookloop.bookloop_api.entitis.User;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -27,7 +28,7 @@ public class UserDTO {
 
     Set<RoleDTO> roles = new HashSet<>();
 
-    public UserDTO(com.bookloop.domain.User entity) {
+    public UserDTO(User entity) {
         id = entity.getId();
         name = entity.getName();
         email = entity.getEmail();
