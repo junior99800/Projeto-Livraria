@@ -2,6 +2,7 @@ package com.bookloop.bookloop_api.dto;
 
 import com.bookloop.bookloop_api.entitis.Book;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -33,11 +34,11 @@ public class BookDTO {
 
     @Size(min = 5, max = 60, message = "Deve ter entre 5 e 60 caracteres")
     @NotBlank(message = "Campo requerido")
-    private String ISBN;
+    private String descricao;
 
     private String capa;
 
-    @NotBlank(message = "Escolha um Status")
+    @NotNull(message = "O status é obrigatório")
     private StatusBook status;
 
     private Set<GeneroDTO> generos = new HashSet<>();
@@ -48,7 +49,7 @@ public class BookDTO {
         this.dono = entity.getDono();
         this.titulo = entity.getTitulo();
         this.autor = entity.getAutor();
-        this.ISBN = entity.getISBN();
+        this.descricao = entity.getDescricao();
         this.capa = entity.getCapa();
         this.status = entity.getStatus();
 

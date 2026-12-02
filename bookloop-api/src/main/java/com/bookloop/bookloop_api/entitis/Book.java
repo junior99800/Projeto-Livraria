@@ -24,7 +24,7 @@ public class Book {
     private String dono;
     private String titulo;
     private String autor;
-    private String ISBN;
+    private String descricao;
     private String capa;
 
     @Enumerated(EnumType.STRING)

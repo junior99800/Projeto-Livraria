@@ -27,7 +27,7 @@ public class BookService {
         entity.setAutor(dto.getAutor());
         entity.setCapa(dto.getCapa());
         entity.setDono(dto.getDono());
-        entity.setISBN(dto.getISBN());
+        entity.setDescricao(dto.getDescricao());
         entity.setStatus(dto.getStatus());
         entity.setTitulo(dto.getTitulo());
 

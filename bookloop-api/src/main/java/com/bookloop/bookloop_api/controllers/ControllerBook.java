@@ -3,6 +3,7 @@ package com.bookloop.bookloop_api.controllers;
 import com.bookloop.bookloop_api.dto.BookDTO;
 import com.bookloop.bookloop_api.service.BookService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,6 +17,7 @@ import java.net.URI;
 @RequestMapping(value = "/books")
 public class ControllerBook {
 
+    @Autowired
     private BookService service;
 
 
