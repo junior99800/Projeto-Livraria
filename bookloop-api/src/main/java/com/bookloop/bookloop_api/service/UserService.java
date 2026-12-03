@@ -4,10 +4,17 @@ package com.bookloop.bookloop_api.service;
 import java.util.List;
 import java.util.Optional;
 
+import com.bookloop.bookloop_api.dto.RoleDTO;
 import com.bookloop.bookloop_api.dto.UserDTO;
+import com.bookloop.bookloop_api.dto.UserInsertDTO;
+import com.bookloop.bookloop_api.dto.UserUpdateDTO;
+import com.bookloop.bookloop_api.entitis.Role;
 import com.bookloop.bookloop_api.entitis.User;
+import com.bookloop.bookloop_api.projections.UserDetailsProjection;
 import com.bookloop.bookloop_api.repositories.RoleRepository;
 import com.bookloop.bookloop_api.repositories.UserRepository;
+import com.bookloop.bookloop_api.service.exceptions.DatabaseException;
+import com.bookloop.bookloop_api.service.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -98,9 +105,7 @@ public class UserService implements UserDetailsService {
     }
 
     private void copyDtoToEntity(UserDTO dto, User entity) {
-
-        entity.setFirstName(dto.getFirstName());
-        entity.setLastName(dto.getLastName());
+        entity.setName(dto.getName());
         entity.setEmail(dto.getEmail());
 
         entity.getRoles().clear();

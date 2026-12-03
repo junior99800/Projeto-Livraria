@@ -6,7 +6,11 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+import com.bookloop.bookloop_api.dto.EmailDTO;
+import com.bookloop.bookloop_api.dto.NewPasswordDTO;
+import com.bookloop.bookloop_api.entitis.PasswordRecover;
 import com.bookloop.bookloop_api.entitis.User;
+import com.bookloop.bookloop_api.repositories.PasswordRecoverRepository;
 import com.bookloop.bookloop_api.repositories.UserRepository;
 import com.bookloop.bookloop_api.service.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
