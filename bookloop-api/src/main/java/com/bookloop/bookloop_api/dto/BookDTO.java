@@ -54,7 +54,9 @@ public class BookDTO {
         this.status = entity.getStatus();
 
         if (entity.getGeneros() != null) {
-            entity.getGeneros().forEach(g -> this.generos.add(new GeneroDTO(g.getId(), g.getName())));
+            entity.getGeneros().forEach(genero ->
+                    this.generos.add(new GeneroDTO(genero.getId(), genero.getName()))
+            );
         }
     }
 }

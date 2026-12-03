@@ -35,4 +35,5 @@ public class Book {
             joinColumns = @JoinColumn(name = "book_id"),
             inverseJoinColumns = @JoinColumn(name = "genero_id"))
     private Set<Genero> generos = new HashSet<>();
+
 }

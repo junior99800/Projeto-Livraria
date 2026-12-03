@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-12-01T18:48:15-0300",
+    date = "2026-12-01T22:15:02-0300",
     comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.12 (Oracle Corporation)"
 )
 @Component
@@ -29,7 +29,7 @@ public class BookMapperImpl implements BookMapper {
         bookDTO.setDono( entity.getDono() );
         bookDTO.setTitulo( entity.getTitulo() );
         bookDTO.setAutor( entity.getAutor() );
-        bookDTO.setISBN( entity.getISBN() );
+        bookDTO.setDescricao( entity.getDescricao() );
         bookDTO.setCapa( entity.getCapa() );
         bookDTO.setStatus( entity.getStatus() );
         bookDTO.setGeneros( generoSetToGeneroDTOSet( entity.getGeneros() ) );
@@ -49,7 +49,7 @@ public class BookMapperImpl implements BookMapper {
         book.setDono( dto.getDono() );
         book.setTitulo( dto.getTitulo() );
         book.setAutor( dto.getAutor() );
-        book.setISBN( dto.getISBN() );
+        book.setDescricao( dto.getDescricao() );
         book.setCapa( dto.getCapa() );
         book.setStatus( dto.getStatus() );
         book.setGeneros( generoDTOSetToGeneroSet( dto.getGeneros() ) );
