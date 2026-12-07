@@ -8,12 +8,11 @@ import com.bookloop.bookloop_api.entitis.Genero;
 import com.bookloop.bookloop_api.repositories.BookRepository;
 import com.bookloop.bookloop_api.repositories.GeneroRepository;
 import com.bookloop.bookloop_api.service.exceptions.ResourceNotFoundException;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.Optional;
 
@@ -51,10 +50,18 @@ public class BookService {
         return new BookDTO(entity);
     }
 
+    @Transactional(readOnly = true)
     public BookDTO findById(Long id){
         Optional<Book> obj = repository.findById(id);
         Book entity = obj.orElseThrow(() -> new ResourceNotFoundException("Entity not found"));
         return new BookDTO(entity);
+    }
+
+
+    @Transactional(readOnly = true)
+    public Page<BookDTO> findAllPage (Pageable pageable){
+        Page<Book> list = repository.findAll(pageable);
+        return list.map(x -> new BookDTO(x));
     }
 
 }
